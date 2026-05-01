@@ -1,95 +1,93 @@
 # Pumpet
 
+[![CI](https://github.com/TickyPrincess/pumpet/actions/workflows/ci.yml/badge.svg)](https://github.com/TickyPrincess/pumpet/actions/workflows/ci.yml)
+[![Deploy Web to GitHub Pages](https://github.com/TickyPrincess/pumpet/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/TickyPrincess/pumpet/actions/workflows/deploy-pages.yml)
+
 **The first Codex Pet with direct PumpFun integration.**
 
-Pumpet is a Goblin-style agent pet you can hatch, talk to, train, and develop inside Codex.
+OpenAI's Codex `/hatch` flow makes it possible to create your own agent pets.
+With Pumpet, you can hatch a pet, talk to it, train it, and build new behaviors.
 
 ---
 
-## What this project is
+## Core idea
 
-OpenAI's Codex update introduced custom agent pets via the `/hatch` command.  
-This repository provides a ready-to-run PumpFun integration and a full monorepo setup around it.
+- Create an agent pet with `/hatch`
+- Develop and train your pet in Codex
+- Plug in direct PumpFun integration from this repository
 
-With Pumpet, you can:
-
-- hatch your pet with `/hatch`
-- chat with it
-- train behaviors
-- extend it with your own code
+If you want the full setup, clone this repo, open it in Codex, and follow the install steps below.
 
 ---
 
-## Quick start in Codex
+## Install in Codex
 
-1. Clone this repository.
-2. Open it in Codex.
-3. Run the setup commands below.
-4. Follow the project install flow and start developing your pet.
+1. Clone the repository:
 
----
+```bash
+git clone https://github.com/TickyPrincess/pumpet.git
+cd pumpet
+```
 
-## Local setup
-
-### 1) Install dependencies
+2. Install dependencies:
 
 ```bash
 pnpm install
 ```
 
-### 2) Start development
+3. Start development:
 
 ```bash
 pnpm dev
 ```
 
-### 3) Run tests
+4. (Optional) Hatch command example:
+
+```text
+/hatch goblin pet
+```
+
+---
+
+## Useful commands
 
 ```bash
 pnpm test
-```
-
-### 4) Build all packages
-
-```bash
 pnpm build
-```
-
----
-
-## Repository structure
-
-- **Web app** (`apps/web`) — React + Vite + TypeScript
-- **API service** (`apps/api`) — Fastify + TypeScript
-- **Shared package** (`packages/shared`) — common schemas/types
-- **Agent core** (`packages/agent-core`) — Goblin pet behavior engine
-- **CI/CD** (`.github/workflows/ci.yml`)
-- **Deploy workflow** (`.github/workflows/deploy-pages.yml`)
-- **Infra** (`infra/*`, `docker-compose.yml`)
-
----
-
-## Docker
-
-```bash
 docker compose up --build
 ```
 
-Then open:
+Local URLs:
 
 - Web: `http://localhost:5173`
 - API health: `http://localhost:3000/health`
 
 ---
 
+## Repository structure
+
+- `apps/web` — React + Vite + TypeScript UI
+- `apps/api` — Fastify API
+- `packages/shared` — shared schemas/types
+- `packages/agent-core` — Goblin pet behavior engine
+- `.github/workflows` — CI + GitHub Pages deploy
+- `infra` — Docker and runtime config
+
+---
+
+## Live demo
+
+- GitHub Pages: https://tickyprincess.github.io/pumpet/
+
+---
+
 ## Deployment
 
-- **GitHub Pages demo**: auto-deploy from `main`
-- **Web**: Vercel / Netlify
-- **API**: Railway / Render / Fly.io / any Docker host
-- **Full stack**: one VM via Docker Compose
+- Web: GitHub Pages / Vercel / Netlify
+- API: Railway / Render / Fly.io / Docker host
+- Full stack: Docker Compose
 
-Details: [`docs/deployment.md`](docs/deployment.md)
+More details: [`docs/deployment.md`](docs/deployment.md)
 
 ---
 
