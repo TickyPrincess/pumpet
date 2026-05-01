@@ -58,6 +58,8 @@ Then open:
 ## Deployment options
 
 - **Web**: Vercel / Netlify
+
+- **Web demo (GitHub Pages)**: auto-deploy from `main` via `.github/workflows/deploy-pages.yml`
 - **API**: Railway / Render / Fly.io / any Docker host
 - **Full stack**: one VM via Docker Compose
 
