@@ -1,0 +1,12 @@
+FROM node:20-alpine AS base
+WORKDIR /app
+RUN corepack enable
+
+COPY package.json pnpm-workspace.yaml turbo.json tsconfig.base.json ./
+COPY apps/web ./apps/web
+
+RUN pnpm install --no-frozen-lockfile
+RUN pnpm --filter @pumpet/web build
+
+EXPOSE 5173
+CMD ["pnpm", "--filter", "@pumpet/web", "preview", "--host", "0.0.0.0", "--port", "5173"]

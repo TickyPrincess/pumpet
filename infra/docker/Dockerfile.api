@@ -1,0 +1,15 @@
+FROM node:20-alpine AS base
+WORKDIR /app
+RUN corepack enable
+
+COPY package.json pnpm-workspace.yaml turbo.json tsconfig.base.json ./
+COPY apps/api ./apps/api
+COPY packages ./packages
+
+RUN pnpm install --no-frozen-lockfile
+RUN pnpm --filter @pumpet/shared build
+RUN pnpm --filter @pumpet/agent-core build
+RUN pnpm --filter @pumpet/api build
+
+EXPOSE 3000
+CMD ["pnpm", "--filter", "@pumpet/api", "start"]
