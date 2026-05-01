@@ -1,20 +1,35 @@
 # Pumpet
 
-A production-ready **GitHub repository starter** for building a Goblin Pet experience with a Codex-style agent core.
+**The first Codex Pet with direct PumpFun integration.**
 
-## What is inside
-
-- **Web app** (`apps/web`) — React + Vite + TypeScript
-- **API service** (`apps/api`) — Fastify + TypeScript
-- **Shared package** (`packages/shared`) — common schemas/types
-- **Agent core package** (`packages/agent-core`) — Goblin pet behavior engine
-- **CI/CD baseline** (`.github/workflows/ci.yml`)
-- **Docker deployment setup** (`docker-compose.yml`, `infra/docker/*`)
-- **Project docs** (`docs/*`)
+Pumpet is a Goblin-style agent pet you can hatch, talk to, train, and develop inside Codex.
 
 ---
 
-## Quick start
+## What this project is
+
+OpenAI's Codex update introduced custom agent pets via the `/hatch` command.  
+This repository provides a ready-to-run PumpFun integration and a full monorepo setup around it.
+
+With Pumpet, you can:
+
+- hatch your pet with `/hatch`
+- chat with it
+- train behaviors
+- extend it with your own code
+
+---
+
+## Quick start in Codex
+
+1. Clone this repository.
+2. Open it in Codex.
+3. Run the setup commands below.
+4. Follow the project install flow and start developing your pet.
+
+---
+
+## Local setup
 
 ### 1) Install dependencies
 
@@ -22,7 +37,7 @@ A production-ready **GitHub repository starter** for building a Goblin Pet exper
 pnpm install
 ```
 
-### 2) Start development (all apps/packages)
+### 2) Start development
 
 ```bash
 pnpm dev
@@ -34,7 +49,7 @@ pnpm dev
 pnpm test
 ```
 
-### 4) Build everything
+### 4) Build all packages
 
 ```bash
 pnpm build
@@ -42,7 +57,19 @@ pnpm build
 
 ---
 
-## Docker run
+## Repository structure
+
+- **Web app** (`apps/web`) — React + Vite + TypeScript
+- **API service** (`apps/api`) — Fastify + TypeScript
+- **Shared package** (`packages/shared`) — common schemas/types
+- **Agent core** (`packages/agent-core`) — Goblin pet behavior engine
+- **CI/CD** (`.github/workflows/ci.yml`)
+- **Deploy workflow** (`.github/workflows/deploy-pages.yml`)
+- **Infra** (`infra/*`, `docker-compose.yml`)
+
+---
+
+## Docker
 
 ```bash
 docker compose up --build
@@ -55,35 +82,14 @@ Then open:
 
 ---
 
-## Deployment options
+## Deployment
 
+- **GitHub Pages demo**: auto-deploy from `main`
 - **Web**: Vercel / Netlify
-
-- **Web demo (GitHub Pages)**: auto-deploy from `main` via `.github/workflows/deploy-pages.yml`
 - **API**: Railway / Render / Fly.io / any Docker host
 - **Full stack**: one VM via Docker Compose
 
-See: [`docs/deployment.md`](docs/deployment.md)
-
----
-
-## Monorepo layout
-
-```text
-pumpet/
-├─ apps/
-│  ├─ web/
-│  └─ api/
-├─ packages/
-│  ├─ shared/
-│  └─ agent-core/
-├─ infra/
-│  ├─ docker/
-│  └─ nginx/
-├─ docs/
-├─ scripts/
-└─ .github/
-```
+Details: [`docs/deployment.md`](docs/deployment.md)
 
 ---
 
